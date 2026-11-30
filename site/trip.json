@@ -1,0 +1,20 @@
+{
+  "id": "your-trip",
+  "title": "你的旅行标题（占位）",
+  "subtitle": "一句话说明这趟旅行（占位）",
+  "region": "目的地片区（占位）",
+  "status": "planned",
+  "statusLabel": "计划中",
+  "date": "2027.01.01 — 01.03",
+  "dateNote": "占位日期，待确认",
+  "duration": "3天2晚（占位）",
+  "transport": "自驾（占位）",
+  "route": ["起点（占位）", "终点（占位）"],
+  "description": "用两三句话概括这份路书的路线、题材和看点（占位）。",
+  "tags": ["占位题材"],
+  "image": "cover.webp",
+  "imageAlt": "纸色背景上的深绿色山形插图（占位封面）",
+  "imageCredit": "占位封面，非摄影作品",
+  "imageSource": "",
+  "highlights": "逐日行程、机位、吃住（占位）"
+}

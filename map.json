@@ -1,0 +1,33 @@
+{
+  "note": "Placeholder. Replace bbox/tiers/waypoints with this trip's own, then run: pnpm map:build --routes, --extract, --landcover. Coordinates are WGS-84.",
+  "bbox": [118.0, 30.3, 119.0, 31.0],
+  "base": {
+    "url": "https://build.protomaps.com/20261107.pmtiles",
+    "tiers": [
+      { "bbox": [116.5, 29.3, 120.5, 32.0], "maxzoom": 7 },
+      { "bbox": [118.0, 30.3, 119.0, 31.0], "minzoom": 8, "maxzoom": 12 }
+    ]
+  },
+  "terrain": {
+    "url": "https://download.mapterhorn.com/planet.pmtiles",
+    "tiers": [
+      { "bbox": [116.5, 29.3, 120.5, 32.0], "maxzoom": 7 },
+      { "bbox": [118.0, 30.3, 119.0, 31.0], "minzoom": 8, "maxzoom": 10 }
+    ]
+  },
+  "landcover": {
+    "format": "webp",
+    "tiers": [
+      { "bbox": [116.5, 29.3, 120.5, 32.0], "minzoom": 4, "maxzoom": 7, "master": 8 },
+      { "bbox": [118.0, 30.3, 119.0, 31.0], "minzoom": 8, "maxzoom": 11 }
+    ]
+  },
+  "routes": [
+    {
+      "id": "main",
+      "label": "示例路线",
+      "color": 0,
+      "waypoints": [[118.42, 30.69, "示例起点"], [118.59, 30.51, "示例途经"], [118.75, 30.60, "示例终点"]]
+    }
+  ]
+}
