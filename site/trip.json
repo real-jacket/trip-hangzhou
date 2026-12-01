@@ -1,7 +1,7 @@
 {
   "id": "hangzhou",
   "title": "杭州西湖秋色摄影",
-  "subtitle": "断桥晨雾、九溪茶园与花港观鱼，周五夜车出发",
+  "subtitle": "断桥晨雾、北山街梧桐与长桥雷峰夕照，周五夜车出发",
   "region": "浙江 · 杭州",
   "status": "planned",
   "statusLabel": "计划中",
@@ -9,18 +9,22 @@
   "dateNote": "已定：12/4 周五夜车出发",
   "duration": "2天1晚 · 含一天游方案",
   "transport": "武汉出发 · 夜车卧铺 + 高铁",
-  "description": "周五夜车到杭州，周六、周日在西湖拍断桥晨雾、曲院风荷、茅家埠、九溪与花港观鱼；也可只用周六一天，夜车返回。叶色出发前复核，没有保证。",
+  "description": "周五夜车到杭州，周六、周日在西湖拍断桥晨雾、北山街梧桐与平湖秋月、曲院风荷、茅家埠、长桥雷峰夕照，以及九溪、虎跑与花港观鱼；也可只用周六一天，夜车返回。叶色出发前复核，没有保证。",
   "image": "cover.webp",
-  "imageAlt": "西湖岸边的梧桐，叶色金黄，树影落在平静的湖面上",
-  "imageCredit": "江上清风1961 · CC BY 3.0",
-  "imageSource": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E6%B9%96%E7%A7%8B%E8%89%B2_-_panoramio.jpg",
-  "highlights": "断桥白堤晨雾、九溪烟树与龙井茶园、太子湾与花港观鱼的日落",
+  "imageAlt": "日落时的西湖，左侧是亭檐的黑色剪影，雷峰塔立在对岸山丘上，太阳落在远山上方，湖面有一道金线",
+  "imageCredit": "Yinweichen · CC BY-SA 4.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Sunset_with_Leifeng_Pagoda_on_West_Lake.jpg",
+  "highlights": "北山街梧桐、花港金光穿洞与虎跑红枫、长桥雷峰夕照",
   "route": [
     "武汉",
     "断桥",
+    "北山街",
+    "平湖秋月",
     "曲院风荷",
     "茅家埠",
+    "长桥公园",
     "九溪",
+    "虎跑",
     "花港观鱼",
     "武汉"
   ],
@@ -30,7 +34,7 @@
     "夜车卧铺",
     "两天一晚",
     "一天游",
-    "茶园",
+    "梧桐",
     "日落"
   ]
 }
