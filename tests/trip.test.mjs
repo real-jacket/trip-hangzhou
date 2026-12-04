@@ -73,6 +73,56 @@ test("index.html 的相对资源都在 site/ 内存在，且有可见的返回�
   assert.match(html, new RegExp(`<a\\b[^>]*href=["']${HUB_URL.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}["'][^>]*>\\s*回旅行首页`), "应有指向旅行首页的可见链接");
 });
 
+test("杭州行程为 12/04–12/05 两天一晚，页面、方案与地图不增加第三天", async () => {
+  assert.equal(manifest.date, "2026.12.04 — 12.05");
+  assert.equal(manifest.duration, "2天1晚");
+  assert.match(html, /12\/04 一晚/);
+  assert.doesNotMatch(html + JSON.stringify(manifest), /三天两晚|3天2晚|住两晚|两晚，每间|周日|12\/06|12\.06|a-sun/);
+
+  const config = JSON.parse(await readFile(path.join(root, "map.json"), "utf8"));
+  const routes = JSON.parse(html.match(/^const ROUTES = (.*);$/m)[1]);
+  const plans = vm.runInNewContext(`(${html.match(/^const PLANS = (.*);$/m)[1]})`);
+  const geojson = JSON.parse(await readFile(path.join(site, "map/routes.geojson"), "utf8"));
+  const routeIds = ["a-fri", "a-sat", "b"];
+  assert.deepEqual(config.routes.map((route) => route.id), routeIds);
+  assert.deepEqual(Object.keys(routes), routeIds);
+  assert.deepEqual(geojson.features.map((feature) => feature.properties.id), routeIds);
+  for (const [plan, days] of Object.entries(plans)) {
+    assert.equal(days.length, 2, `方案 ${plan} 只有两天`);
+    assert.equal(days[0], "a-fri");
+    assert.equal(days[1], plan === "a" ? "a-sat" : "b");
+    for (const id of days) assert.ok(html.includes(`id="day-${id}"`), `${id} 有对应行程`);
+  }
+  for (const route of config.routes) {
+    assert.equal(routes[route.id].label, route.label);
+    assert.deepEqual(routes[route.id].stops, route.waypoints.map(([longitude, latitude, name]) => ({ name, lngLat: [longitude, latitude] })));
+    const feature = geojson.features.find((entry) => entry.properties.id === route.id);
+    assert.equal(feature.properties.label, route.label);
+    assert.equal(feature.properties.km, routes[route.id].km);
+  }
+});
+
+test("茶博双峰一品亭有当季成图，并纳入南线行程、清单与高德分段导航", async () => {
+  const spot = html.match(/<article\b[^>]*id="spot-chabo">[\s\S]*?<\/article>/)?.[0] ?? "";
+  assert.match(spot, /class="spot spot-portrait"/);
+  assert.match(spot, /src="photos\/chabo\.webp"/);
+  assert.match(spot, /小胡在路上 · 2026-12-01 实拍/);
+  assert.match(spot, /原帖第 9 张/);
+  assert.match(spot, /一品亭对面小瀑布/);
+  await nonempty(path.join(site, "photos/chabo.webp"));
+  assert.ok(manifest.route.includes("中国茶叶博物馆（双峰馆区）"));
+  assert.match(manifest.description + manifest.highlights, /茶博/);
+
+  const itinerary = html.match(/<article\b[^>]*id="day-b"[^>]*>[\s\S]*?<\/article>/)?.[0] ?? "";
+  assert.match(itinerary, /12:35–13:20[\s\S]*茶博双峰 · 一品亭/);
+  const routes = JSON.parse(html.match(/^const ROUTES = (.*);$/m)[1]);
+  assert.deepEqual(routes.b.stops[5], { name: "茶博（双峰馆区）", lngLat: [120.1155532, 30.2347538] });
+  assert.ok(!routes["a-sat"].stops.some((stop) => stop.name.includes("茶博")));
+  const { amapRoute, navSegments } = await loadTripMap();
+  const navigation = navSegments(routes.b.stops).map((segment) => decodeURIComponent(amapRoute(segment.stops, "t"))).join("\n");
+  assert.match(navigation, /茶博（双峰馆区）/);
+});
+
 test("公开文件与文件名排除缓存签名、私有地图配置、绝对本地路径和密钥", async () => {
   const forbidden = /xsec_(?:token|source)|\.amap\.local|\/Users\//i;
   const secrets = /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bgh[pousr]_[A-Za-z0-9]{25,}|\bgithub_pat_[A-Za-z0-9_]{30,}|\bsk-(?:proj-)?[A-Za-z0-9_-]{30,}/;
